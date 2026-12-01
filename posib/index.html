@@ -5,12 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>posib.dev</title>
-<meta http-equiv="refresh" content="0; url=https://posib.dev/?utm_source=qr">
-<link rel="canonical" href="https://posib.dev/">
-<script>location.replace('https://posib.dev/?utm_source=qr' + (location.hash || ''));</script>
+<script>
+  // Los QR impresos apuntan aquí porque el escáner de Xiaomi/HyperOS no reconoce
+  // dominios .dev como enlace (muestra "Buscar" en vez de "Abrir").
+  //   /posib/          -> https://posib.dev/?utm_source=qr
+  //   /posib/?t=<slug> -> https://posib.dev/store/<slug>?utm_source=qr
+  (function () {
+    var t = new URLSearchParams(location.search).get('t') || '';
+    var dest = /^[a-z0-9][a-z0-9-]{0,80}$/i.test(t)
+      ? 'https://posib.dev/store/' + t.toLowerCase() + '?utm_source=qr'
+      : 'https://posib.dev/?utm_source=qr';
+    location.replace(dest);
+    document.addEventListener('DOMContentLoaded', function () {
+      document.getElementById('l').href = dest;
+    });
+  })();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://posib.dev/?utm_source=qr"></noscript>
 <style>body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;background:#fff;color:#1f2937}a{color:#007C80}</style>
 </head>
 <body>
-<p>Abriendo <a href="https://posib.dev/?utm_source=qr">posib.dev</a>…</p>
+<p>Abriendo <a id="l" href="https://posib.dev/?utm_source=qr">posib.dev</a>…</p>
 </body>
 </html>
